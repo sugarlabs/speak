@@ -103,8 +103,8 @@ class Speech(GstSpeechPlayer):
             when = data.pts
             last = data.pts + data.duration
             while True:
-                wave = numpy.fromstring(data.extract_dup(here, bpc), 'int16')
-                peak = numpy.core.max(wave)
+                wave = numpy.frombuffer(data.extract_dup(here, bpc), 'int16')
+                peak = numpy.max(wave)
 
                 a.append(wave)
                 p.append(peak)
